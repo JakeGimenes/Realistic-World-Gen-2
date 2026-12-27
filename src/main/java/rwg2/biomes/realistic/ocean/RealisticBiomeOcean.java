@@ -8,6 +8,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
 import rwg2.biomes.realistic.RealisticBiomeBase;
+import rwg2.config.ContinentalConfig;
 import rwg2.util.CellNoise;
 import rwg2.util.NoiseGenerator;
 
@@ -53,7 +54,7 @@ public class RealisticBiomeOcean extends RealisticBiomeBase {
 
     @Override
     public float rNoise(NoiseGenerator perlin, CellNoise cell, int x, int y, float ocean, float border, float river) {
-        float height = shallow ? 52f : 34f;
+        float height = shallow ? ContinentalConfig.shallowOceanFloorHeight : ContinentalConfig.deepOceanFloorHeight;
         return height + perlin.noise2(x / 220f, y / 220f) * 4f + perlin.noise2(x / 55f, y / 55f) * 1.5f;
     }
 

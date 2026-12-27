@@ -40,6 +40,23 @@ public class ContinentalConfig {
     @Config.RangeFloat(min = 0f, max = 100000f)
     public static float minimumOceanWidth;
 
+    @Config.Name("Deep Ocean Floor Height")
+    @Config.Comment("Average Y level of the deep ocean floor; sea level is 63 and terrain noise varies it by about "
+            + "5 blocks. Values near bedrock (below about 6) may expose bedrock on the sea floor. "
+            + ConfigRWG.WORLDGEN_WARNING)
+    @Config.DefaultFloat(10f)
+    @Config.RangeFloat(min = 1f, max = 62f)
+    public static float deepOceanFloorHeight;
+
+    @Config.Name("Shallow Ocean Floor Height")
+    @Config.Comment("Average Y level of the shallow ocean floor; sea level is 63 and terrain noise varies it by "
+            + "about 5 blocks. Shallow and deep oceans blend by biome weight, so a smaller gap between the two "
+            + "gives a gentler slope. "
+            + ConfigRWG.WORLDGEN_WARNING)
+    @Config.DefaultFloat(46f)
+    @Config.RangeFloat(min = 1f, max = 62f)
+    public static float shallowOceanFloorHeight;
+
     @Config.Name("Maximum Ocean Fraction")
     @Config.Comment("Approximate upper limit on the fraction of the world covered by ocean. 1.0 disables the limit. "
             + "Lower values dilate continents after placement, so oceans that normally separate continents may become "
